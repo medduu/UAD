@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fighter – CSS animations</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        min-height: 100vh;
+        font-family: "Press Start 2P", cursive;
+        line-height: 1.7;
+      }
+
+      main {
+        width: 800px;
+        margin: 0 auto;
+      }
+
+      .dh {
+        width: 200px;
+        padding: 10px;
+        float: left;
+      }
+
+      .stage {
+        position: relative;
+        width: 800px;
+        height: 450px; 
+        background: url("sprites/the_hollow.png") center / cover no-repeat;
+        image-rendering: pixelated;
+        overflow: hidden;
+        cursor: crosshair;
+      }
+
+      #output {
+        margin-top: 40px;
+        padding-left: 30px;
+        font-family: monospace;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .fighter,
+      .ghost {
+        position: absolute;
+        bottom: 20px;
+        width: 192px;
+        height: 192px;
+        background-repeat: no-repeat;
+        background-size: auto 100%;
+        image-rendering: pixelated;
+      }
+
+      .fighter {
+        left: 30px;
+        background-image: url("sprites/Fighter/Walk.png");
+        animation:
+          walk 0.8s steps(8) 3,
+          move 2.4s linear forwards;
+      }
+
+      .fighter.ready {
+        left: 260px;
+        background-image: url("sprites/Fighter/Idle.png");
+        animation: idle 0.75s steps(6) infinite;
+      }
+
+      .fighter.attack {
+        left: 260px;
+        background-image: url("sprites/Fighter/Attack_3.png");
+        animation: kick 0.4s steps(4) 2;
+      }
+
+      .fighter.hurt {
+        left: 260px;
+        background-image: url("sprites/Fighter/Hurt.png");
+        animation: hurt 0.3s steps(3) 2;
+      }
+
+      @keyframes walk {
+        from { background-position: 0 0; }
+        to   { background-position: -1536px 0; } 
+      }
+
+      @keyframes move {
+        from { left: 30px; }
+        to   { left: 260px; }
+      }
+
+      @keyframes idle {
+        from { background-position: 0 0; }
+        to   { background-position: -1152px 0; } 
+      }
+
+      @keyframes kick {
+        from { background-position: 0 0; }
+        to   { background-position: -768px 0; } 
+      }
+
+      @keyframes hurt {
+        from { background-position: 0 0; }
+        to   { background-position: -576px 0; }
+      }
+
+      .ghost {
+        left: 820px;
+        background-image: url("sprites/Onre/Idle.png");
+        transform: scaleX(-1); 
+        opacity: 0.9;
+        cursor: pointer;
+        transition: filter 0.3s; 
+      }
+
+      .ghost:hover {
+        filter: brightness(1.6) drop-shadow(0 0 4px #bff7ff);
+      }
+
+      .ghost.flying {
+        background-image: url("sprites/Onre/Flight.png");
+        animation:
+          ghost-fly 0.6s steps(6) infinite,
+          fly-in 5s linear forwards;
+      }
+
+      .ghost.hit {
+        animation:
+          ghost-hurt 0.3s steps(3) 2,
+          ghost-dead 0.9s steps(5) 0.6s forwards,
+          fade 0.8s 1.8s forwards;
+      }
+
+     .ghost.attack {
+        left: 360px;
+        animation:
+          ghost-attack 0.5s steps(5) 2,
+          fade 0.8s 1s forwards;
+      }
+
+      @keyframes ghost-fly {
+        from { background-position: 0 0; }
+        to   { background-position: -1152px 0; } /* 6 x 192 */
+      }
+
+      @keyframes fly-in {
+        from { left: 820px; }
+        to   { left: 360px; }
+      }
+
+      @keyframes ghost-hurt {
+        from { background-image: url("sprites/Onre/Hurt.png"); background-position: 0 0; }
+        to   { background-image: url("sprites/Onre/Hurt.png"); background-position: -576px 0; }
+      }
+
+      @keyframes ghost-dead {
+        from { background-image: url("sprites/Onre/Dead.png"); background-position: 0 0; }
+        to   { background-image: url("sprites/Onre/Dead.png"); background-position: -960px 0; }
+      }
+
+      @keyframes ghost-attack {
+        from { background-image: url("sprites/Onre/Attack_1.png"); background-position: 0 0; }
+        to   { background-image: url("sprites/Onre/Attack_1.png"); background-position: -960px 0; }
+      }
+
+      @keyframes fade {
+        to { opacity: 0; }
+      }
+
+      .paused {
+        animation-play-state: paused;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Fighter Stage</h1>
+
+      <p>
+        <img class="dh" src="img/fighter.png" alt="" />
+        Fighter is a fantastic arcade game that takes inspiration from the
+        original classic available on Nintendo game systems. Click the ghosts
+        before they reach the fighter and see how many points you can score.
+        Be sure not to let them get too close!
+      </p>
+
+      <div class="stage">
+        <div class="fighter"></div>
+        <div class="ghost"></div>
+      </div>
+
+      <h2>Animation events</h2>
+      <ul id="output"></ul>
+    </main>
+
+    <script>
+      const fighter = document.querySelector(".fighter");
+      const ghost = document.querySelector(".ghost");
+      const stage = document.querySelector(".stage");
+      const output = document.querySelector("#output");
+      let points = 0;
+
+      function addLog(message) {
+        const li = document.createElement("li");
+        li.textContent = message;
+        output.prepend(li);
+      }
+
+      function spawnGhost() {
+        ghost.style.left = "";
+        ghost.className = "ghost flying";
+      }
+
+      const animationEvents = [
+        "animationstart",
+        "animationiteration",
+        "animationend",
+      ];
+
+      animationEvents.forEach((eventType) => {
+        fighter.addEventListener(eventType, (event) => {
+          addLog(
+            `${event.animationName}: ${event.type} ` +
+              `(${event.elapsedTime.toFixed(1)} s)`,
+          );
+        });
+      });
+
+      fighter.addEventListener("animationend", (event) => {
+        if (event.animationName === "move") {
+          fighter.className = "fighter ready";
+          spawnGhost();
+        }
+        if (event.animationName === "kick" || event.animationName === "hurt") {
+          fighter.className = "fighter ready";
+        }
+      });
+
+      ghost.addEventListener("click", () => {
+        if (!ghost.classList.contains("flying")) return;
+        ghost.style.left = getComputedStyle(ghost).left;
+        ghost.className = "ghost hit";
+        fighter.className = "fighter attack";
+        points += 100;
+        addLog(`HIT! Points: ${points}`);
+      });
+
+      ghost.addEventListener("animationend", (event) => {
+        if (event.animationName === "fly-in") {
+          ghost.className = "ghost attack";
+          fighter.className = "fighter hurt";
+          addLog("The ghost reached the fighter!");
+        }
+        if (event.animationName === "fade") {
+          ghost.className = "ghost";
+          setTimeout(spawnGhost, 1000);
+        }
+      });
+
+    </script>
+  </body>
+</html>
