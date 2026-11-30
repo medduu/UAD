@@ -1,0 +1,22 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1")
+    title= title
+  body
+    h1= title
+    p= message
+    table
+      thead
+        tr
+          th Method
+          th Path
+          th Description
+      tbody
+        each e in endpoints
+          tr
+            td= e.method
+            td
+              code= e.path
+            td= e.description
