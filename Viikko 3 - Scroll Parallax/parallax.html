@@ -118,6 +118,16 @@
         background-position: center bottom;
         background-size: cover;
       }
+      #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 0%;
+        background: linear-gradient(90deg, #ff4d6d, #ffb347);
+        z-index: 100;
+        transition: width 0.1s ease;
+      }
       #scroll-parallax .layer {
         position: absolute;
         top: 0;
@@ -149,6 +159,9 @@
     </style>
   </head>
   <body>
+
+    <div id="progress-bar"></div>
+
     <header>
       <h1>Parallax demo page</h1>
       <div id="hamburger">
@@ -245,6 +258,19 @@
         nav.classList.toggle("nav-active");
       });
       nav.addEventListener("click", () => nav.classList.remove("nav-active"));
+
+      /* Scroll progress bar */
+      const progressBar = document.querySelector("#progress-bar");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const scrollHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / scrollHeight) * 100;
+
+        progressBar.style.width = progress + "%";
+      });
     </script>
   </body>
 </html>
