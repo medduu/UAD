@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+	<!-- HUOM: ei lang-attribuuttia, vaikuttaa saavutettavuuteen ja SEO:hon -->
+	<head>
+		<meta charset="UTF-8" />
+		<title>Test Pizzeria</title>
+		<!-- EI meta descriptionia, EI meta viewportia (huono SEO & mobiilikäyttö) -->
+
+		<style>
+			body {
+				margin: 0;
+				padding: 0;
+				font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+				background-color: #f7f2e9;
+			}
+
+			header {
+				background: linear-gradient(135deg, #b91515, #ff7c39);
+				color: #fff;
+				padding: 16px 24px;
+				box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+			}
+
+			.header-inner {
+				max-width: 1100px;
+				margin: 0 auto;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 24px;
+			}
+
+			.logo {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+			}
+
+			.logo-circle {
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+				background: radial-gradient(circle at 30% 30%, #ffe38b, #f8b63c);
+				border: 2px solid #fff;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-weight: 700;
+				font-size: 1.1rem;
+			}
+
+			header h1 {
+				margin: 0;
+				font-size: 1.8rem;
+				letter-spacing: 0.03em;
+			}
+
+			.tagline {
+				font-size: 0.9rem;
+				margin-top: 4px;
+				opacity: 0.9;
+			}
+
+			nav {
+				display: flex;
+				gap: 12px;
+				flex-wrap: wrap;
+			}
+
+			/* Tehdään spanista visuaalisesti linkin näköinen, mutta se ei ole oikea linkki */
+			nav a,
+			nav .fake-link {
+				text-decoration: none;
+				color: #fff;
+				font-size: 0.9rem;
+				padding: 6px 10px;
+				border-radius: 999px;
+				border: 1px solid rgba(255, 255, 255, 0.5);
+				background-color: rgba(0, 0, 0, 0.1);
+				cursor: pointer;
+			}
+
+			nav a:hover,
+			nav .fake-link:hover {
+				background-color: rgba(0, 0, 0, 0.25);
+			}
+
+			/* HUOM: .fake-linkille ei ole :focus-tyyliä, eikä se saa tab-fokusta ollenkaan */
+
+			main {
+				max-width: 1100px;
+				margin: 0 auto;
+				padding: 24px 16px 56px;
+			}
+
+			.layout {
+				display: grid;
+				grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+				gap: 24px;
+				align-items: flex-start;
+			}
+
+			section {
+				margin-bottom: 48px;
+			}
+
+			.hero {
+				margin: 16px 0 16px;
+				border-radius: 16px;
+				overflow: hidden;
+				box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+			}
+
+			.hero img {
+				display: block;
+				max-height: 50vh;
+				width: 100%;
+				object-fit: cover;
+				/*  iso kuva hidastaa */
+			}
+
+			.home-text {
+				background: #fff9eb;
+				border-radius: 12px;
+				padding: 16px 18px;
+				border: 1px solid #f1d9a2;
+			}
+
+			.home-text h1 {
+				margin-top: 0;
+				font-size: 1.6rem;
+				color: #b91515;
+			}
+
+			.home-text p {
+				margin-bottom: 0.75em;
+				line-height: 1.6;
+			}
+
+			/* Tarkoituksella aika pieni fontti ja huono kontrasti (Accessibility FAIL) */
+			.low-contrast {
+				color: #aaaaaa;
+				background-color: #ffffff;
+				font-size: 13px;
+				padding: 8px 10px;
+				border-radius: 8px;
+				border: 1px dashed #ddd;
+				margin-top: 12px;
+			}
+
+			.promo-sidebar {
+				background: #fff;
+				border-radius: 16px;
+				padding: 14px 16px;
+				border: 1px solid #f1d9a2;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+			}
+
+			.promo-sidebar h2 {
+				margin-top: 0;
+				font-size: 1.1rem;
+				color: #b91515;
+			}
+
+			.promo-pill {
+				display: inline-block;
+				margin-top: 8px;
+				padding: 4px 8px;
+				border-radius: 999px;
+				font-size: 0.8rem;
+				background: #ffe38b;
+			}
+
+			.highlight {
+				color: #b91515;
+				font-weight: 600;
+			}
+
+			.section-card {
+				background: #fff;
+				border-radius: 16px;
+				padding: 18px 18px 20px;
+				border: 1px solid #f1d9a2;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+			}
+
+			.section-card h2,
+			.section-card h3 {
+				margin-top: 0;
+			}
+
+			.about-bad-heading h3 {
+				/* hypätään h3:een ilman loogista rakennetta */
+				color: #b91515;
+			}
+
+			.menu-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+				gap: 16px;
+			}
+
+			.menu-item {
+				border-radius: 14px;
+				border: 1px solid #f1d9a2;
+				padding: 12px;
+				background: #fffdf5;
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+			}
+
+			.menu-item img {
+				border-radius: 10px;
+				max-width: 100%;
+				display: block;
+				/* width/height puuttuu tarkoituksella yhdestä kuvasta */
+			}
+
+			.menu-item h3 {
+				margin: 0;
+				font-size: 1.1rem;
+				color: #b91515;
+			}
+
+			.price {
+				font-weight: 600;
+				color: #333;
+			}
+
+			.menu-item button {
+				align-self: flex-start;
+				margin-top: 4px;
+				padding: 7px 12px;
+				border-radius: 999px;
+				border: none;
+				cursor: pointer;
+				font-size: 0.9rem;
+				background-color: #b91515;
+				color: #fff;
+			}
+
+			.menu-item button:hover {
+				background-color: #8d1010;
+			}
+
+			.menu-item small {
+				font-size: 0.8rem;
+				opacity: 0.7;
+			}
+
+			section#contact form {
+				margin-top: 10px;
+			}
+
+			section#contact form div {
+				margin-bottom: 10px;
+			}
+
+			/* Lomakkeessa EI käytetä labeleita (Accessibility FAIL) */
+			input,
+			textarea {
+				width: 100%;
+				padding: 8px;
+				font-size: 0.95rem;
+				border-radius: 8px;
+				border: 1px solid #ccc;
+				box-sizing: border-box;
+			}
+
+			textarea {
+				min-height: 120px;
+			}
+
+			form button[type='submit'] {
+				padding: 8px 14px;
+				border-radius: 999px;
+				border: none;
+				cursor: pointer;
+				background-color: #2f9343;
+				color: #fff;
+				font-size: 0.9rem;
+			}
+
+			form button[type='submit']:hover {
+				background-color: #247135;
+			}
+
+			footer {
+				padding: 18px 16px;
+				background: #222;
+				color: #f2f2f2;
+				font-size: 0.85rem;
+				text-align: center;
+			}
+
+			footer small {
+				display: block;
+				margin-top: 4px;
+				font-size: 0.75rem;
+				opacity: 0.8;
+			}
+		</style>
+
+		<!-- Blokkaava skripti HEAD:issa (heikentää Performancea) -->
+		<script>
+			// Turha "raskas" laskenta vain demon vuoksi
+			const start = performance.now();
+			while (performance.now() - start < 2000) {
+				// blokkaa pääsäiettä ~2 sekuntia
+			}
+		</script>
+
+		<!-- Ladataan ulkoinen kirjasto ilman defer/async ja vielä http (mixed/best practices ongelma) -->
+		<script src="http://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+		<!-- Pieni funktio spanin onclickiä varten -->
+		<script>
+			function openFinnish() {
+				// Tässä voisi esimerkiksi avata englanninkielisen version.
+				// Nyt vain alert opetusesimerkkiä varten.
+				alert('Tästä avaisimme suomekieliset sivustot');
+			}
+		</script>
+	</head>
+
+	<body>
+		<header>
+			<div class="header-inner">
+				<div class="logo">
+					<div class="logo-circle">TP</div>
+					<div>
+						<h1>Test Pizzeria</h1>
+						<div class="tagline">Wood-fired slices in the heart of the city</div>
+					</div>
+				</div>
+
+				<!-- Epäselvät linkkitekstit ja yksi target="_blank" ilman rel
+             + span "linkki", jota ei voi tabata eikä ruudunlukija tunnista linkiksi -->
+				<nav>
+					<a href="#home">Home</a>
+					<a href="#about">Click here</a>
+					<a href="#menu">More info</a>
+					<a href="#contact" target="_blank">Contact</a>
+					<span class="fake-link" onclick="openEnglish()">In English</span>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<div class="layout">
+				<div>
+					<!-- Useampi h1-sisällössä, sekava heading-rakenne -->
+					<section id="home">
+						<div class="hero">
+							<!-- Ei alt-tekstiä (saavutettavuus) ja iso kuva -->
+							<!-- Vaihtakaa tähän oikea oma paikallinen ISO kuva -->
+							<img
+								src="https://www.surfsidepizza.com/wp-content/uploads/2025/01/Pizza-homepage-placeholder-scaled.jpg"
+							/>
+						</div>
+
+						<div class="home-text">
+							<h1>Authentic Metropolitan-Style Pizza</h1>
+							<p>
+								Welcome to
+								<span class="highlight">Test Pizzeria</span>
+								, your cozy neighborhood pizza place. Fresh dough, slow-rise crust, wood-fired oven
+								- and a perfect opportunity to break your Lighthouse scores on purpose.
+							</p>
+							<p>
+								In this demo, the page looks like a real restaurant website, but hides several
+								issues in performance, accessibility, best practices and SEO.
+							</p>
+
+							<p class="low-contrast">
+								This paragraph uses intentionally low contrast and small font size to cause
+								accessibility problems. Try fixing this and see how Lighthouse reacts.
+							</p>
+
+							<p>
+								Want to explore our pizzas? Click
+								<a href="#menu">here for the menu</a>
+								or jump
+								<a href="#contact">here</a>
+								to send us a message.
+							</p>
+						</div>
+					</section>
+				</div>
+
+				<aside class="promo-sidebar">
+					<h2>Today&apos;s Specials</h2>
+					<p>
+						<strong>Lunch offer:</strong>
+						any pizza + soft drink for
+						<span class="highlight">9,90 €</span>
+						.
+					</p>
+					<p>
+						Open every day 11-22. We&apos;re located somewhere in the city, ideally near your
+						Lighthouse classroom.
+					</p>
+					<span class="promo-pill">2x points for web dev students</span>
+				</aside>
+			</div>
+
+			<section id="about" class="section-card about-bad-heading">
+				<!-- hypätään h3:een ilman loogista rakennetta -->
+				<h3>About Test Pizzeria</h3>
+				<p>
+					Test Pizzeria started as a fictional restaurant created purely for
+					<strong>web development exercises</strong>
+					. We serve classic Margheritas, spicy Diavolas and experimental developer pizzas topped
+					with pineapple, jalapeños and mysterious options from the browser console.
+				</p>
+				<p>
+					The text here is not very optimized for search engines. We could talk about &quot;pizzeria
+					in Helsinki&quot;, &quot;best pizza in town&quot; and other useful keywords, but we keep
+					it generic on purpose.
+				</p>
+				<p>
+					We also have some
+					<a href="https://example.com" target="_blank">cool stuff</a>
+					online that totally doesn&apos;t improve our best practices score.
+				</p>
+			</section>
+
+			<section id="menu" class="section-card">
+				<h2>Pizzeria Menu</h2>
+				<p>
+					Below are a few of our signature pizzas. Each card contains an image, description and a
+					very generic &quot;Click&quot; button that uses inline JavaScript. Perfect for showing how
+					<em>not</em>
+					to do event handling.
+				</p>
+
+				<div class="menu-grid">
+					<article class="menu-item">
+						<h3>Margherita Classica</h3>
+						<!-- Alt-teksti puuttuu -->
+						<img src="https://placehold.co/400x250" />
+						<p>San Marzano tomato sauce, fresh mozzarella and basil leaves baked in a hot oven.</p>
+						<span class="price">9,90 €</span>
+						<!-- Inline onclick ja epäselvä nappulateksti -->
+						<button onclick="alert('Added Margherita to cart')">Click</button>
+						<small>Classic choice – also classic accessibility issue.</small>
+					</article>
+
+					<article class="menu-item">
+						<h3>Diavola Hot</h3>
+						<!-- Tässä alt, mutta ei kovin kuvaava -->
+						<img src="https://placehold.co/400x250" alt="Food image" />
+						<p>
+							Spicy salami, fresh chili and extra cheese for those who like their console logs hot.
+						</p>
+						<span class="price">11,90 €</span>
+						<button onclick="alert('Added Diavola to cart')">Click</button>
+						<small>Try improving the alt text for a better score.</small>
+					</article>
+
+					<article class="menu-item">
+						<h3>Developer&apos;s Special</h3>
+						<img src="https://placehold.co/400x250" />
+						<p>
+							Experimental weekly pizza based on whatever the chef refactors at 2 AM. May contain
+							traces of pineapple.
+						</p>
+						<span class="price">12,90 €</span>
+						<button onclick="alert('Added Dev Special to cart')">Click</button>
+						<small>You could also move these alerts to JavaScript the &quot;React way&quot;.</small>
+					</article>
+				</div>
+			</section>
+
+			<section id="contact" class="section-card">
+				<h2>Contact & bookings</h2>
+				<p>
+					Here is a contact form with intentionally missing labels. Try adding accessible labels and
+					see how it affects the Accessibility section in Lighthouse.
+				</p>
+
+				<!-- Puuttuvat label-elementit, pelkät placeholderit -->
+				<form>
+					<div>
+						<input type="text" placeholder="Name" />
+					</div>
+					<div>
+						<input type="email" placeholder="Email" />
+					</div>
+					<div>
+						<textarea placeholder="Your message"></textarea>
+					</div>
+					<button type="submit">Send message</button>
+				</form>
+			</section>
+		</main>
+
+		<footer>
+			<p>© 2025 Test Pizzeria - This page is intentionally badly optimized.</p>
+			<small>
+				Use this site to practice Lighthouse audits: fix one problem at a time and re-run the
+				report.
+			</small>
+		</footer>
+		<!-- CLS-DEMO: Tahallinen myöhässä ilmestyvä banneri, joka siirtää koko sivua alas -->
+		<script>
+			// Tämä skripti lisää uuden "promo-bannerin" sivun yläreunaan vasta pienen viiveen jälkeen.
+			// Se työntää koko muun sisällön alaspäin -> aiheuttaa selkeän CLS-muutoksen.
+			window.addEventListener('load', () => {
+				setTimeout(() => {
+					const bar = document.createElement('div');
+					bar.textContent =
+						'SUPERBANNER: Myöhässä ilmestyvä kampanja - tämä aiheuttaa tahallisen layout shiftin (CLS-demo).';
+
+					Object.assign(bar.style, {
+						position: 'relative',
+						width: '100%',
+						padding: '30px 16px',
+						background: '#ffeb3b',
+						color: '#222',
+						fontWeight: 'bold',
+						textAlign: 'center',
+						boxSizing: 'border-box',
+						zIndex: '10',
+					});
+
+					// Lisätään banneri body:n ensimmäiseksi lapseksi, eli headerin yläpuolelle
+					document.body.insertBefore(bar, document.body.firstChild);
+				}, 1000); // 1 sekuntia sivun latauksen jälkeen
+			});
+		</script>
+	</body>
+</html>
