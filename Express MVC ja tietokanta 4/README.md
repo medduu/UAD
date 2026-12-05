@@ -25,10 +25,12 @@ uploads/           ladatut tiedostot (sisältöä ei versionhallintaan)
 
 ## Mitä sain tehtyä
 
-Jatkoin aiempaa API:a ja muutin sen Expressillä toimivaksi MVC-rakenteeksi. Jokaiselle resurssille (media, users, likes, comments) on oma router, controller ja model. Mock-data on korvattu MediaSharingApp-tietokannalla, jota käsitellään mysql2-kirjastolla ja prepared statement -kyselyillä (SQL-injektioiden esto). Tietokannan tunnukset ovat `.env`-tiedostossa, joka ei mene versionhallintaan.
+Jatkoin aiempaa API:a ja muutin sen Expressillä toimivaksi MVC-rakenteeksi. Jokaiselle resurssille (media, users, likes, comments) on oma router, controller ja model. Mock-data on korvattu MediaSharingApp-tietokannalla, jota käsitellään mysql2-kirjastolla ja prepared statement kyselyillä (SQL-injektioiden esto). Tietokannan tunnukset ovat `.env`-tiedostossa, joka ei mene versionhallintaan.
 
 ## Ongelmat
-
+ 
+Alussa vaikeinta oli ymmärtää, miten MVC-rakenne toimii ja miten tiedostot liittyvät toisiinsa (router, controller ja model). Aluksi kansiot olivat väärissä paikoissa, jolloin tuontipolut eivät löytäneet tiedostoja ja palvelin kaatui virheeseen "Cannot find module". 
+Lisäksi DELETE-pyynnöt eivät onnistuneet suoraan viiteavainten takia, joten poisto piti tehdä transaktiona: ensin riippuvat rivit (tykkäykset, kommentit ja arvostelut) ja sitten itse kohde.
 
 ## Kuvakaappaukset
 ![GET all media](images/get_media.png)
