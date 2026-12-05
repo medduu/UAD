@@ -29,7 +29,6 @@ Jatkoin aiempaa API:a ja muutin sen Expressillä toimivaksi MVC-rakenteeksi. Jok
 
 ## Ongelmat
 
-(Kirjoita tähän omin sanoin, mikä oli vaikeaa ja mitä opit.)
 
 ## Kuvakaappaukset
 ![GET all media](images/get_media.png)
