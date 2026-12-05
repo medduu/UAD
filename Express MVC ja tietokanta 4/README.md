@@ -1,33 +1,47 @@
-Linkki koodiin: https://github.com/medduu/UAD/blob/node-start/index.js
+Linkki koodiin: https://github.com/medduu/UAD/tree/database/Express%20MVC%20ja%20tietokanta%204
 
-## Käynnistysnpm 
-install
-npm run dev
+## Käynnistys
+
+1. Tuo tietokanta: `mysql -u root -p < media-db.sql`
+2. Luo tietokantakäyttäjä ja anna sille oikeudet tietokantaan `MediaSharingApp`
+3. Kopioi `.env.example` nimellä `.env` ja täytä tunnukset
+4. `npm install`
+5. `npm run dev`
 
 Palvelin käynnistyy osoitteeseen http://localhost:3000
 
-## API-dokumentaatio
-GET, Ei sisältöä, 200: Tervetuloviesti HTML-muodossa
-GET /items, Ei sisältöä, 200: Kaikki kohteet JSON-muodossa
-GET/items/:id, Kohteen tunniste, 200: Kohteen tiedot, 404: Kohdetta ei löydy
-POST/items, {"name": "Kohteen nimi"}, 201: Kohde lisätty, 400: Virheellinen JSON tai nimi puuttuu
-PUT/items/:id, {"name": "Uusi nimi"}, 200: Kohde päivitetty, 400: Virheellinen JSON tai nimi puuttuu, 404: Kohdetta ei löydy
-DELETE, /items/:id, Kohteen tunniste, 204: Kohde poistettu, 404: Kohdetta ei löydy
+## Projektin rakenne
+
+```
+index.js
+src/
+├── controllers/   media, user, like, comment
+├── models/        SQL-kyselyt (mysql2)
+├── routes/        express.Router jokaiselle resurssille
+└── utils/         database.js (connection pool), errors.js
+uploads/           ladatut tiedostot (sisältöä ei versionhallintaan)
+```
+
 
 ## Mitä sain tehtyä
-Toteutin HTTP-palvelimen Node.js http-moduulilla. Tein GET-pyynnöt kaikkien kohteiden ja yksittäisen kohteen hakemiseen. Toteutin POST-pyynnön uuden kohteen lisäämiseen. Toteutin PUT-pyynnön olemassa olevan kohteen päivittämiseen. Toteutin DELETE-pyynnön kohteen poistamiseen.
+
+Jatkoin aiempaa API:a ja muutin sen Expressillä toimivaksi MVC-rakenteeksi. Jokaiselle resurssille (media, users, likes, comments) on oma router, controller ja model. Mock-data on korvattu MediaSharingApp-tietokannalla, jota käsitellään mysql2-kirjastolla ja prepared statement -kyselyillä (SQL-injektioiden esto). Tietokannan tunnukset ovat `.env`-tiedostossa, joka ei mene versionhallintaan.
 
 ## Ongelmat
-Vaikeinta oli ymmärtää, miten eri asiat toimivat ja miksi niitä tarvitaan. Tehtävän tekeminen vei aikaa, ja ilman opettajan apua en olisi päässyt kunnolla alkuun. Työn edetessä opin kuitenkin lisää HTTP-pyynnöistä, rajapinnan toiminnasta ja virheiden käsittelystä.
+
+(Kirjoita tähän omin sanoin, mikä oli vaikeaa ja mitä opit.)
 
 ## Kuvakaappaukset
-![Terminal](images/terminal.png)
-![GET all items]()
-![GET server root](images/Get_server_root.png)
-![GET all items](images/Get_all_items.png)
-![GET item by id](images/Get_item_by_id.png)
-![GET item not exist](images/Get_not_exist.png)
-![GET not found](images/Get_not_found.png)
-![POST new item](images/Post_new_item.png)
-![POST without name](images/Post_without_name.png)
-![DELETE by id](images/Delete_by_id.png)
+![GET all media](images/get_media.png)
+![GET media by id](images/get_media_by_id.png)
+![POST media upload](images/post_media.png)
+![PUT media](images/put_media.png)
+![DELETE media](images/delete_media.png)
+![GET users](images/get_users.png)
+![POST user](images/post_user.png)
+![PUT user](images/put_user.png)
+![DELETE user](images/delete_user.png)
+![GET likes](images/get_likes.png)
+![POST like](images/post_like.png)
+![GET comments](images/get_comments.png)
+![POST comment](images/post_comment.png)

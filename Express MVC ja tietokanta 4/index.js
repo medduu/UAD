@@ -1,8 +1,8 @@
 import express from 'express';
-import mediaRouter from './routes/media-router.js';
-import userRouter from './routes/user-router.js';
-import likeRouter from './routes/like-router.js';
-import commentRouter from './routes/comment-router.js';
+import mediaRouter from './src/routes/media-router.js';
+import userRouter from './src/routes/user-router.js';
+import likeRouter from './src/routes/like-router.js';
+import commentRouter from './src/routes/comment-router.js';
 
 const hostname = '127.0.0.1';
 const port = 3000;
