@@ -5,6 +5,7 @@ import {
   modifyMediaItem,
   removeMediaItem,
 } from '../models/media-model.js';
+import {sendDbError} from '../utils/errors.js';
 
 const getMedia = async (req, res) => {
   let limit;
@@ -16,7 +17,7 @@ const getMedia = async (req, res) => {
   }
   const result = await fetchAllMediaItems(limit);
   if (result.error) {
-    return res.status(500).json(result);
+    return sendDbError(res, result);
   }
   res.json(result);
 };
@@ -24,7 +25,7 @@ const getMedia = async (req, res) => {
 const getMediaById = async (req, res) => {
   const media = await findMediaItemById(req.params.id);
   if (media?.error) {
-    return res.status(500).json(media);
+    return sendDbError(res, media);
   }
   if (!media) {
     return res.sendStatus(404);
@@ -33,6 +34,8 @@ const getMediaById = async (req, res) => {
 };
 
 const postMedia = async (req, res) => {
+  console.log('body', req.body);
+  console.log('file', req.file);
   if (!req.file) {
     return res.status(400).json({error: 'File missing'});
   }
@@ -43,7 +46,7 @@ const postMedia = async (req, res) => {
   }
   const result = await addMediaItem({filename, size, mimetype, title, description, user_id});
   if (result.error) {
-    return res.status(500).json(result);
+    return sendDbError(res, result);
   }
   res.status(201).json({message: 'New media item added.', ...result});
 };
@@ -55,7 +58,7 @@ const putMedia = async (req, res) => {
   }
   const result = await modifyMediaItem(req.params.id, {title, description});
   if (result.error) {
-    return res.status(500).json(result);
+    return sendDbError(res, result);
   }
   if (result.affectedRows === 0) {
     return res.sendStatus(404);
@@ -66,7 +69,7 @@ const putMedia = async (req, res) => {
 const deleteMedia = async (req, res) => {
   const result = await removeMediaItem(req.params.id);
   if (result.error) {
-    return res.status(500).json(result);
+    return sendDbError(res, result);
   }
   if (result.affectedRows === 0) {
     return res.sendStatus(404);

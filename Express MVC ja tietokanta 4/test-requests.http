@@ -1,0 +1,226 @@
+# Test http requests for my api
+
+### ======================================
+### Vanha http-palvelin (Assignment 1, ei toimi express-db-haarassa)
+### ======================================
+
+### GET server root
+GET http://localhost:3000/
+
+### GET not found (404)
+GET http://localhost:3000/something-not-found
+
+### GET all items
+GET http://localhost:3000/items
+
+### GET item by id
+GET http://localhost:3000/items/8
+
+### GET item that does not exist (404)
+GET http://localhost:3000/items/999
+
+### POST new item (201)
+POST http://localhost:3000/items
+content-type: application/json
+
+{"name": "postattu itemi"}
+
+### POST invalid JSON (400)
+POST http://localhost:3000/items
+content-type: application/json
+
+{"name": rikki
+
+### POST without name (400)
+POST http://localhost:3000/items
+content-type: application/json
+
+{}
+
+### PUT update item (200)
+PUT http://localhost:3000/items/2
+content-type: application/json
+
+{"name": "muokattu itemi"}
+
+### PUT item that does not exist (404)
+PUT http://localhost:3000/items/999
+content-type: application/json
+
+{"name": "ei löydy"}
+
+### DELETE item by id (204)
+DELETE http://localhost:3000/items/6
+
+### DELETE item that does not exist (404)
+DELETE http://localhost:3000/items/999
+
+### Method not allowed (405)
+PATCH http://localhost:3000/items/1
+
+
+### ======================================
+### Express API (media, users, likes, comments)
+### ======================================
+@apiUrl = http://localhost:3000/api
+
+### ---------- MEDIA ----------
+
+### GET all media
+GET {{apiUrl}}/media
+
+### GET media with limit
+GET {{apiUrl}}/media?limit=2
+
+### GET invalid limit (400)
+GET {{apiUrl}}/media?limit=abc
+
+### GET media by id
+GET {{apiUrl}}/media/1
+
+### GET media that does not exist (404)
+GET {{apiUrl}}/media/999
+
+### POST upload new media (201), test-cat.png must be in the same folder as this file
+POST {{apiUrl}}/media
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="title"
+
+New cat image
+------Boundary
+Content-Disposition: form-data; name="description"
+
+A cat
+------Boundary
+Content-Disposition: form-data; name="user_id"
+
+1
+------Boundary
+Content-Disposition: form-data; name="file"; filename="image.png"
+Content-Type: image/png
+
+< ./test-cat.png
+------Boundary--
+
+### POST without file (400)
+POST {{apiUrl}}/media
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="title"
+
+No file
+------Boundary--
+
+### PUT update media (200)
+PUT {{apiUrl}}/media/1
+content-type: application/json
+
+{"title": "Sunset (edited)", "description": "Edited description"}
+
+### PUT media that does not exist (404)
+PUT {{apiUrl}}/media/999
+content-type: application/json
+
+{"title": "ei löydy"}
+
+### DELETE media by id (200)
+DELETE {{apiUrl}}/media/4
+
+### DELETE media that does not exist (404)
+DELETE {{apiUrl}}/media/999
+
+### ---------- USERS ----------
+
+### GET all users
+GET {{apiUrl}}/users
+
+### GET user by id
+GET {{apiUrl}}/users/1
+
+### GET user that does not exist (404)
+GET {{apiUrl}}/users/999
+
+### POST new user (201)
+POST {{apiUrl}}/users
+content-type: application/json
+
+{"username": "NewUser", "password": "secret123", "email": "newuser@example.com"}
+
+### POST user with existing username (409)
+POST {{apiUrl}}/users
+content-type: application/json
+
+{"username": "JohnDoe", "password": "secret123", "email": "other@example.com"}
+
+### POST user without email (400)
+POST {{apiUrl}}/users
+content-type: application/json
+
+{"username": "NoEmail", "password": "secret123"}
+
+### PUT update user (200)
+PUT {{apiUrl}}/users/3
+content-type: application/json
+
+{"email": "anon-new@example.com"}
+
+### DELETE user (200)
+DELETE {{apiUrl}}/users/5
+
+### ---------- LIKES ----------
+
+### GET likes of a media item
+GET {{apiUrl}}/likes/media/2
+
+### GET likes of a user
+GET {{apiUrl}}/likes/user/1
+
+### POST new like (201)
+POST {{apiUrl}}/likes
+content-type: application/json
+
+{"media_id": 1, "user_id": 3}
+
+### POST same like again (409)
+POST {{apiUrl}}/likes
+content-type: application/json
+
+{"media_id": 1, "user_id": 3}
+
+### POST like for media that does not exist (400)
+POST {{apiUrl}}/likes
+content-type: application/json
+
+{"media_id": 999, "user_id": 3}
+
+### DELETE like (200)
+DELETE {{apiUrl}}/likes/1
+
+### ---------- COMMENTS ----------
+
+### GET comments of a media item
+GET {{apiUrl}}/comments/media/1
+
+### POST new comment (201)
+POST {{apiUrl}}/comments
+content-type: application/json
+
+{"media_id": 1, "user_id": 3, "comment_text": "Great colours!"}
+
+### POST empty comment (400)
+POST {{apiUrl}}/comments
+content-type: application/json
+
+{"media_id": 1, "user_id": 3, "comment_text": ""}
+
+### PUT edit comment (200)
+PUT {{apiUrl}}/comments/1
+content-type: application/json
+
+{"comment_text": "This is a wonderful photo! (edited)"}
+
+### DELETE comment (200)
+DELETE {{apiUrl}}/comments/2
