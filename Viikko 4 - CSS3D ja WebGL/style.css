@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: black;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 200;
+}
+
+header {
+  height: 70px;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: rgb(220, 220, 220);
+  text-align: center;
+  padding: 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+main,
+section {
+  color: white;
+  padding: 40px;
+  z-index: 5;
+  position: relative;
+  background-color: #130d0a;
+  margin-top: -5px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    136deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(253, 45, 45, 1) 100%
+  );
+  padding-top: 100px;
+  list-style-type: none;
+  transform: translateX(100%);
+  transition: transform 0.4s;
+  z-index: 10;
+}
+
+nav ul {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 15px 0;
+  list-style-type: none;
+}
+
+nav li {
+  color: white;
+  padding: 15px 0;
+}
+
+.nav-active {
+  transform: translateX(0);
+}
+
+a {
+  display: block;
+  color: white;
+  text-decoration: none;
+}
+
+#hamburger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 30;
+}
+
+#hamburger div {
+  width: 22px;
+  height: 2px;
+  background-color: rgb(255, 255, 255);
+  margin: 4px 0;
+}
+
+/* ---------- Progress bar ---------- */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4d6d, #ffb347);
+  z-index: 100;
+  transition: width 0.1s ease;
+}
+
+/* ---------- Scroll parallax + CSS 3D ---------- */
+/* The sky is a fixed background, the other layers are images. */
+#scroll-parallax {
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-color: #703a54;
+  background-image: url("images/9_Background.png");
+  background-attachment: fixed;
+  background-position: center bottom;
+  background-size: cover;
+
+  /* CSS 3D: gives the layers depth. The mouse moves perspective-origin (see script.js). */
+  perspective: 800px;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.15s ease-out;
+}
+
+#scroll-parallax .layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  /* iOS ignores background-attachment: fixed */
+  #scroll-parallax {
+    background-attachment: scroll;
+  }
+}
+
+#fixed-parallax {
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+  background-color: #703a54;
+  background-image: url("images/Desert.png");
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
