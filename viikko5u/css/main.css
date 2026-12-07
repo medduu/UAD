@@ -1,0 +1,93 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card h2 {
+  margin-top: 0;
+}
+.card__extra {
+  margin-top: 24px;
+  padding-left: 12px;
+  font-size: 0.9em;
+  color: #555;
+}
+.card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+}
+.card--html {
+  border-top: 6px solid #e34f26;
+}
+.card--html h2 {
+  color: #e34f26;
+}
+.card--html .card__extra {
+  border-left: 4px solid #e34f26;
+}
+.card--html:hover {
+  box-shadow: 0 12px 24px rgba(227, 79, 38, 0.35);
+}
+.card--css {
+  border-top: 6px solid #2965f1;
+}
+.card--css h2 {
+  color: #2965f1;
+}
+.card--css .card__extra {
+  border-left: 4px solid #2965f1;
+}
+.card--css:hover {
+  box-shadow: 0 12px 24px rgba(41, 101, 241, 0.35);
+}
+.card--sass {
+  border-top: 6px solid #cd6799;
+}
+.card--sass h2 {
+  color: #cd6799;
+}
+.card--sass .card__extra {
+  border-left: 4px solid #cd6799;
+}
+.card--sass:hover {
+  box-shadow: 0 12px 24px rgba(205, 103, 153, 0.35);
+}
+
+footer {
+  background: #1f2933;
+  color: #f5f7fa;
+  padding: 24px;
+  text-align: center;
+}
+footer p {
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Open Sans", Arial, sans-serif;
+  color: #222;
+  background: #f2f4f8;
+}
+
+main {
+  flex: 1;
+  padding: 24px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+}/*# sourceMappingURL=main.css.map */

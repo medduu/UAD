@@ -1,0 +1,48 @@
+@use "base";
+@use "mixins";
+
+// Kortit vierekkäin gridillä, responsiivinen ilman media queryjä
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: base.$spacing;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: base.$color-card-bg;
+  border-radius: base.$radius;
+  padding: base.$spacing;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  &__extra {
+    margin-top: base.$spacing;
+    padding-left: 12px;
+    font-size: 0.9em;
+    color: #555;
+  }
+
+  // Hover-efekti: kortti nousee ja kallistuu hieman
+  &:hover {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+
+  // Eri korostusvärit mixinillä
+  &--html {
+    @include mixins.card-accent(base.$color-html);
+  }
+
+  &--css {
+    @include mixins.card-accent(base.$color-css);
+  }
+
+  &--sass {
+    @include mixins.card-accent(base.$color-sass);
+  }
+}

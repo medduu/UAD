@@ -1,0 +1,16 @@
+// Vaihtaa kortin korostusvärin yhdellä parametrilla
+@mixin card-accent($color) {
+  border-top: 6px solid $color;
+
+  h2 {
+    color: $color;
+  }
+
+  .card__extra {
+    border-left: 4px solid $color;
+  }
+
+  &:hover {
+    box-shadow: 0 12px 24px rgba($color, 0.35);
+  }
+}

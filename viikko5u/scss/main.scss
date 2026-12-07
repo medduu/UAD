@@ -1,0 +1,23 @@
+@use "base";
+@use "cards";
+@use "footer";
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: base.$font-main;
+  color: base.$color-text;
+  background: base.$color-page-bg;
+}
+
+main {
+  flex: 1;
+  padding: base.$spacing;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: base.$spacing;
+}

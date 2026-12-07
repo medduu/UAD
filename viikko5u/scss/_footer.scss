@@ -1,0 +1,12 @@
+@use "base";
+
+footer {
+  background: base.$color-footer-bg;
+  color: base.$color-footer-text;
+  padding: base.$spacing;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
